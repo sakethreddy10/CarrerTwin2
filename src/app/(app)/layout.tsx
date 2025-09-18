@@ -100,9 +100,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
                     tooltip="Toggle Theme"
                  >
-                     {mounted && (theme === 'light' ? <Moon /> : <Sun />)}
-                     <span className="sr-only">Toggle Theme</span>
-                     <span>Toggle Theme</span>
+                    {mounted ? (
+                        theme === 'light' ? <Moon /> : <Sun />
+                    ) : (
+                        <Moon />
+                    )}
+                    <span className="sr-only">Toggle Theme</span>
+                    <span>Toggle Theme</span>
                  </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
