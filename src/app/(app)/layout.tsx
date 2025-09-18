@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart, Briefcase, LayoutDashboard, Lightbulb, Bot } from 'lucide-react';
+import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -26,6 +26,7 @@ const navItems = [
   { href: '/guidance', icon: Lightbulb, label: 'AI Guidance' },
   { href: '/simulator', icon: Bot, label: 'AI Simulator' },
   { href: '/jobs', icon: Briefcase, label: 'Job Market' },
+  { href: '/resources', icon: Book, label: 'Resources' },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
