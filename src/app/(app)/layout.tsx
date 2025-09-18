@@ -25,9 +25,9 @@ import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/guidance', icon: Lightbulb, label: 'AI Guidance' },
-  { href: '/simulator', icon: Bot, label: 'AI Simulator' },
-  { href: '/chat', icon: MessageSquare, label: 'AI Chat' },
+  { href: '/guidance', icon: Lightbulb, label: 'Personalized Guidance' },
+  { href: '/simulator', icon: Bot, label: 'Career Simulator' },
+  { href: '/chat', icon: MessageSquare, label: 'Career Chat' },
   { href: '/jobs', icon: Briefcase, label: 'Job Market' },
   { href: '/resources', icon: Book, label: 'Resources' },
 ];

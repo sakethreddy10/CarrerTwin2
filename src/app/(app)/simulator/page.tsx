@@ -83,7 +83,7 @@ export default function SimulatorPage() {
   return (
     <div className="animate-in fade-in-50 space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">AI Career Simulator</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Career Simulator</h1>
         <p className="text-muted-foreground">Curious about a career change? Test "what if" scenarios to see potential outcomes.</p>
       </div>
 
