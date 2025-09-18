@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useState, useEffect } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -16,12 +17,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { getPersonalizedRecommendations } from '@/lib/actions';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import { Loader } from '@/components/ui/loader';
+import { Progress } from '@/components/ui/progress';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const formSchema = z.object({
   academicBackground: z.string().min(10, 'Please provide more details about your academic background.'),
@@ -30,8 +32,36 @@ const formSchema = z.object({
   mistakes: z.string().min(10, 'Sharing your common mistakes helps us personalize your plan.'),
 });
 
+const formSteps = [
+  { 
+    name: 'academicBackground' as const, 
+    label: 'Academic Background',
+    placeholder: 'e.g., Final year Computer Science student, strong in math but weak in theory...',
+    description: 'First, tell us about your educational journey.'
+  },
+  { 
+    name: 'interests' as const,
+    label: 'Interests & Hobbies',
+    placeholder: 'e.g., Love gaming, building small web projects, fascinated by space...',
+    description: "What do you enjoy doing in your free time?"
+  },
+  { 
+    name: 'personalityTraits' as const,
+    label: 'Personality Traits',
+    placeholder: 'e.g., Introverted, creative, logical thinker, but get bored easily...',
+    description: 'How would you describe your personality?'
+  },
+  { 
+    name: 'mistakes' as const,
+    label: 'Common Mistakes or Weaknesses',
+    placeholder: 'e.g., I procrastinate on difficult tasks, I\'m shy and avoid public speaking...',
+    description: 'Being honest here helps us create a more effective plan.'
+  },
+];
+
 export function OnboardingForm() {
   const [isLoading, setIsLoading] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -44,6 +74,35 @@ export function OnboardingForm() {
       mistakes: '',
     },
   });
+
+  const triggerValidation = async (fieldName: keyof z.infer<typeof formSchema>) => {
+    const isValid = await form.trigger(fieldName);
+    if (isValid) {
+      setCurrentStep((prev) => prev + 1);
+    }
+  };
+
+  const handleNext = () => {
+    const currentField = formSteps[currentStep].name;
+    triggerValidation(currentField);
+  };
+
+  const handlePrev = () => {
+    setCurrentStep((prev) => Math.max(0, prev - 1));
+  };
+  
+  useEffect(() => {
+    const storedData = localStorage.getItem(LOCAL_STORAGE_KEYS.ONBOARDING_DATA);
+    if(storedData) {
+        try {
+            const parsedData = JSON.parse(storedData);
+            form.reset(parsedData);
+        } catch(e) {
+            console.error("Failed to parse onboarding data from localStorage", e)
+        }
+    }
+  }, [form]);
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -68,70 +127,64 @@ export function OnboardingForm() {
     }
   }
 
+  const progress = ((currentStep + 1) / formSteps.length) * 100;
+  const currentFieldData = formSteps[currentStep];
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <FormField
-              control={form.control}
-              name="academicBackground"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Academic Background</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="e.g., Final year Computer Science student, strong in math but weak in theory..." {...field} rows={5} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="interests"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Interests & Hobbies</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="e.g., Love gaming, building small web projects, fascinated by space..." {...field} rows={5} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="personalityTraits"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Personality Traits</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="e.g., Introverted, creative, logical thinker, but get bored easily..." {...field} rows={5} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="mistakes"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Common Mistakes or Weaknesses</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="e.g., I procrastinate on difficult tasks, I'm shy and avoid public speaking..." {...field} rows={5} />
-                  </FormControl>
-                  <FormDescription>
-                    Being honest here helps us create a more effective plan.
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+        <Progress value={progress} className="w-full h-2" />
+        
+        <AnimatePresence mode="wait">
+            <motion.div
+              key={currentStep}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -50 }}
+              transition={{ duration: 0.3 }}
+            >
+              <FormField
+                control={form.control}
+                name={currentFieldData.name}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-lg">{currentFieldData.label}</FormLabel>
+                     <FormDescription>
+                      {currentFieldData.description}
+                    </FormDescription>
+                    <FormControl>
+                      <Textarea 
+                        placeholder={currentFieldData.placeholder}
+                        {...field} 
+                        rows={6}
+                        className="mt-4 text-base"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </motion.div>
+        </AnimatePresence>
+
+        <div className="flex justify-between items-center pt-4">
+            <Button type="button" variant="ghost" onClick={handlePrev} disabled={currentStep === 0 || isLoading}>
+                <ArrowLeft className="mr-2 h-4 w-4"/>
+                Back
+            </Button>
+            
+            {currentStep < formSteps.length - 1 ? (
+                <Button type="button" onClick={handleNext} disabled={isLoading}>
+                    Next
+                    <ArrowRight className="ml-2 h-4 w-4"/>
+                </Button>
+            ) : (
+                <Button type="submit" size="lg" disabled={isLoading}>
+                {isLoading ? <Loader className="mr-2" /> : null}
+                {isLoading ? 'Generating Your Future...' : 'Build My Roadmap'}
+                </Button>
+            )}
         </div>
-        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-          {isLoading ? <Loader className="mr-2" /> : null}
-          {isLoading ? 'Generating Your Future...' : 'Build My Roadmap'}
-        </Button>
       </form>
     </Form>
   );
