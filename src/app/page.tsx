@@ -1,8 +1,22 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { OnboardingForm } from '@/components/onboarding-form';
 import { Logo } from '@/components/logo';
+import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 
 export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const data = localStorage.getItem(LOCAL_STORAGE_KEYS.ONBOARDING_DATA);
+    if (data) {
+      router.replace('/dashboard');
+    }
+  }, [router]);
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="container mx-auto px-4 py-4">
