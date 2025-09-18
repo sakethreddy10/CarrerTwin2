@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Abstract image representing career paths and connections.",
+      "imageUrl": "https://picsum.photos/seed/careertwin-hero/1200/600",
+      "imageHint": "abstract network"
+    }
+  ]
 }
