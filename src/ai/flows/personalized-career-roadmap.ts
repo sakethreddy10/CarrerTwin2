@@ -18,6 +18,7 @@ const PersonalizedCareerRoadmapInputSchema = z.object({
   interests: z.string().describe('The student’s interests.'),
   personalityTraits: z.string().describe('The student’s personality traits.'),
   mistakes: z.string().describe('Common mistakes the student makes.'),
+  targetedJobRoles: z.string().describe('The job roles the student is targeting.'),
 });
 export type PersonalizedCareerRoadmapInput = z.infer<
   typeof PersonalizedCareerRoadmapInputSchema
@@ -52,13 +53,14 @@ const prompt = ai.definePrompt({
   name: 'personalizedCareerRoadmapPrompt',
   input: {schema: PersonalizedCareerRoadmapInputSchema},
   output: {schema: PersonalizedCareerRoadmapOutputSchema},
-  prompt: `You are an AI career advisor. Generate 3-5 personalized career paths based on the student’s profile, including reasoning, skill gap analysis, learning roadmap, suggested projects, and salary/demand insights. 
+  prompt: `You are an AI career advisor. Generate 3-5 personalized career paths based on the student’s profile, including reasoning, skill gap analysis, learning roadmap, suggested projects, and salary/demand insights.
 
 Student Profile:
 Academic Background: {{{academicBackground}}}
 Interests: {{{interests}}}
 Personality Traits: {{{personalityTraits}}}
-Mistakes: {{{mistakes}}}`,
+Mistakes: {{{mistakes}}}
+Targeted Job Roles: {{{targetedJobRoles}}}`,
 });
 
 const personalizedCareerRoadmapFlow = ai.defineFlow(

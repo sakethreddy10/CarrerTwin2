@@ -30,32 +30,39 @@ const formSchema = z.object({
   interests: z.string().min(10, 'Please tell us more about your interests.'),
   personalityTraits: z.string().min(10, 'Describe your personality traits in a bit more detail.'),
   mistakes: z.string().min(10, 'Sharing your common mistakes helps us personalize your plan.'),
+  targetedJobRoles: z.string().min(3, 'Please enter at least one target job role.'),
 });
 
 const formSteps = [
-  { 
-    name: 'academicBackground' as const, 
+  {
+    name: 'academicBackground' as const,
     label: 'Academic Background',
     placeholder: 'e.g., Final year Computer Science student, strong in math but weak in theory...',
     description: 'First, tell us about your educational journey.'
   },
-  { 
+  {
     name: 'interests' as const,
     label: 'Interests & Hobbies',
     placeholder: 'e.g., Love gaming, building small web projects, fascinated by space...',
     description: "What do you enjoy doing in your free time?"
   },
-  { 
+  {
     name: 'personalityTraits' as const,
     label: 'Personality Traits',
     placeholder: 'e.g., Introverted, creative, logical thinker, but get bored easily...',
     description: 'How would you describe your personality?'
   },
-  { 
+  {
     name: 'mistakes' as const,
     label: 'Common Mistakes or Weaknesses',
     placeholder: 'e.g., I procrastinate on difficult tasks, I\'m shy and avoid public speaking...',
     description: 'Being honest here helps us create a more effective plan.'
+  },
+  {
+    name: 'targetedJobRoles' as const,
+    label: 'Targeted Job Roles',
+    placeholder: 'e.g., Software Engineer, Product Manager, Data Analyst...',
+    description: 'What job roles are you currently considering?'
   },
 ];
 
@@ -72,6 +79,7 @@ export function OnboardingForm() {
       interests: '',
       personalityTraits: '',
       mistakes: '',
+      targetedJobRoles: '',
     },
   });
 
