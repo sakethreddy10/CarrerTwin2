@@ -7,10 +7,8 @@ import type { OnboardingData, SimulationInput } from '@/lib/types';
 
 export async function getPersonalizedRecommendations(data: OnboardingData) {
   try {
-    const [roadmapResult, guidanceResult] = await Promise.all([
-      personalizedCareerRoadmap(data),
-      generateMistakeGuidance(data),
-    ]);
+    const roadmapResult = await personalizedCareerRoadmap(data);
+    const guidanceResult = await generateMistakeGuidance(data);
 
     return {
       success: true,
