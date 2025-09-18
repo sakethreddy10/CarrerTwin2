@@ -3,7 +3,9 @@
 import { personalizedCareerRoadmap } from '@/ai/flows/personalized-career-roadmap';
 import { generateMistakeGuidance } from '@/ai/flows/mistake-aware-guidance';
 import { simulateCareerPath } from '@/ai/flows/ai-career-simulator';
+import { getCareerChatResponse as getCareerChatResponseFlow } from '@/ai/flows/career-chat';
 import type { OnboardingData, SimulationInput } from '@/lib/types';
+import type { Message } from '@/app/(app)/chat/page';
 
 export async function getPersonalizedRecommendations(data: OnboardingData) {
   try {
@@ -52,6 +54,36 @@ export async function getCareerSimulation(
     return {
       success: false,
       error: 'Failed to generate simulation. Please try again.',
+    };
+  }
+}
+
+export async function getCareerChatResponse(
+  history: Message[],
+  studentProfile: OnboardingData
+) {
+  try {
+    const studentProfileString = `
+      Academic Background: ${studentProfile.academicBackground}
+      Interests: ${studentProfile.interests}
+      Personality Traits: ${studentProfile.personalityTraits}
+      Mistakes: ${studentProfile.mistakes}
+    `;
+
+    const result = await getCareerChatResponseFlow({
+      history,
+      userProfile: studentProfileString,
+    });
+
+    return {
+      success: true,
+      data: result,
+    };
+  } catch (error) {
+    console.error('Error getting chat response:', error);
+    return {
+      success: false,
+      error: 'Failed to generate response. Please try again.',
     };
   }
 }
