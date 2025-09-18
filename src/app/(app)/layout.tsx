@@ -40,6 +40,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { setTheme, theme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLogout = () => {
     Object.values(LOCAL_STORAGE_KEYS).forEach(key => {
@@ -95,7 +100,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
                     tooltip="Toggle Theme"
                  >
-                     {theme === 'light' ? <Moon /> : <Sun />}
+                     {mounted && (theme === 'light' ? <Moon /> : <Sun />)}
+                     <span className="sr-only">Toggle Theme</span>
                      <span>Toggle Theme</span>
                  </SidebarMenuButton>
             </SidebarMenuItem>
