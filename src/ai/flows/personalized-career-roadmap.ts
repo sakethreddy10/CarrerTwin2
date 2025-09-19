@@ -19,6 +19,7 @@ const PersonalizedCareerRoadmapInputSchema = z.object({
   personalityTraits: z.string().describe('The student’s personality traits.'),
   mistakes: z.string().describe('Common mistakes the student makes.'),
   targetedJobRoles: z.string().describe('The job roles the student is targeting.'),
+  currentSkills: z.string().describe('The skills the student currently possesses.'),
 });
 export type PersonalizedCareerRoadmapInput = z.infer<
   typeof PersonalizedCareerRoadmapInputSchema
@@ -59,6 +60,7 @@ Student Profile:
 Academic Background: {{{academicBackground}}}
 Interests: {{{interests}}}
 Personality Traits: {{{personalityTraits}}}
+Current Skills: {{{currentSkills}}}
 Mistakes: {{{mistakes}}}
 Targeted Job Roles: {{{targetedJobRoles}}}`,
 });

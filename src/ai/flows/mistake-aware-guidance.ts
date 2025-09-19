@@ -26,6 +26,8 @@ const MistakeAwareGuidanceInputSchema = z.object({
   personalityTraits: z
     .string()
     .describe('A description of the student’s personality traits.'),
+  currentSkills: z.string().describe('The skills the student currently possesses.'),
+  targetedJobRoles: z.string().describe('The job roles the student is targeting.'),
 });
 export type MistakeAwareGuidanceInput = z.infer<
   typeof MistakeAwareGuidanceInputSchema
@@ -66,6 +68,7 @@ const prompt = ai.definePrompt({
   Student Background: {{{academicBackground}}}
   Student Interests: {{{interests}}}
   Student Personality: {{{personalityTraits}}}
+  Current Skills: {{{currentSkills}}}
 
   Student Mistakes: {{{mistakes}}}
 

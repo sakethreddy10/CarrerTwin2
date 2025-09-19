@@ -24,6 +24,7 @@ import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import { Loader } from '@/components/ui/loader';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Input } from './ui/input';
 
 const formSchema = z.object({
   academicBackground: z.string().min(10, 'Please provide more details about your academic background.'),
@@ -31,6 +32,7 @@ const formSchema = z.object({
   personalityTraits: z.string().min(10, 'Describe your personality traits in a bit more detail.'),
   mistakes: z.string().min(10, 'Sharing your common mistakes helps us personalize your plan.'),
   targetedJobRoles: z.string().min(3, 'Please enter at least one target job role.'),
+  currentSkills: z.string().min(3, 'Please list at least one skill.'),
 });
 
 const formSteps = [
@@ -38,31 +40,43 @@ const formSteps = [
     name: 'academicBackground' as const,
     label: 'Academic Background',
     placeholder: 'e.g., Final year Computer Science student, strong in math but weak in theory...',
-    description: 'First, tell us about your educational journey.'
+    description: 'First, tell us about your educational journey.',
+    isTextarea: true,
   },
   {
     name: 'interests' as const,
     label: 'Interests & Hobbies',
     placeholder: 'e.g., Love gaming, building small web projects, fascinated by space...',
-    description: "What do you enjoy doing in your free time?"
+    description: "What do you enjoy doing in your free time?",
+    isTextarea: true,
   },
   {
     name: 'personalityTraits' as const,
     label: 'Personality Traits',
     placeholder: 'e.g., Introverted, creative, logical thinker, but get bored easily...',
-    description: 'How would you describe your personality?'
+    description: 'How would you describe your personality?',
+    isTextarea: true,
+  },
+   {
+    name: 'currentSkills' as const,
+    label: 'Current Skills',
+    placeholder: 'e.g., React, Python, Figma, Public Speaking',
+    description: 'List your current skills, separated by commas.',
+    isTextarea: false,
   },
   {
     name: 'mistakes' as const,
     label: 'Common Mistakes or Weaknesses',
     placeholder: 'e.g., I procrastinate on difficult tasks, I\'m shy and avoid public speaking...',
-    description: 'Being honest here helps us create a more effective plan.'
+    description: 'Being honest here helps us create a more effective plan.',
+    isTextarea: true,
   },
   {
     name: 'targetedJobRoles' as const,
     label: 'Targeted Job Roles',
     placeholder: 'e.g., Software Engineer, Product Manager, Data Analyst...',
-    description: 'What job roles are you currently considering?'
+    description: 'What job roles are you currently considering?',
+    isTextarea: false,
   },
 ];
 
@@ -80,6 +94,7 @@ export function OnboardingForm() {
       personalityTraits: '',
       mistakes: '',
       targetedJobRoles: '',
+      currentSkills: '',
     },
   });
 
@@ -161,12 +176,20 @@ export function OnboardingForm() {
                       {currentFieldData.description}
                     </FormDescription>
                     <FormControl>
-                      <Textarea 
-                        placeholder={currentFieldData.placeholder}
-                        {...field} 
-                        rows={6}
-                        className="mt-4 text-base"
-                      />
+                      {currentFieldData.isTextarea ? (
+                         <Textarea 
+                            placeholder={currentFieldData.placeholder}
+                            {...field} 
+                            rows={6}
+                            className="mt-4 text-base"
+                        />
+                      ) : (
+                        <Input
+                            placeholder={currentFieldData.placeholder}
+                            {...field}
+                            className="mt-4 text-base"
+                        />
+                      )}
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -188,7 +211,7 @@ export function OnboardingForm() {
                 </Button>
             ) : (
                 <Button type="submit" size="lg" disabled={isLoading}>
-                {isLoading ? <Loader className="mr-2" /> : null}
+                {isLoading && <Loader className="mr-2" />}
                 {isLoading ? 'Generating Your Future...' : 'Build My Roadmap'}
                 </Button>
             )}

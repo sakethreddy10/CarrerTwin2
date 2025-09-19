@@ -38,6 +38,7 @@ export async function getCareerSimulation(
       Interests: ${studentProfile.interests}
       Personality Traits: ${studentProfile.personalityTraits}
       Mistakes: ${studentProfile.mistakes}
+      Current Skills: ${studentProfile.currentSkills}
     `;
 
     const result = await simulateCareerPath({
@@ -68,6 +69,7 @@ export async function getCareerChatResponse(
       Interests: ${studentProfile.interests}
       Personality Traits: ${studentProfile.personalityTraits}
       Mistakes: ${studentProfile.mistakes}
+      Current Skills: ${studentProfile.currentSkills}
     `;
 
     const result = await getCareerChatResponseFlow({
