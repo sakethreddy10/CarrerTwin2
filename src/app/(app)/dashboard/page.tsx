@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import type { OnboardingData, RoadmapResult } from '@/lib/types';
-import { DollarSign, BarChart, FileText, Briefcase, BrainCircuit, Target, CheckCircle, TrendingUp, Info } from 'lucide-react';
+import { DollarSign, BarChart, FileText, Briefcase, BrainCircuit, Target, CheckCircle, TrendingUp, Info, Lightbulb, GraduationCap, DraftingCompass } from 'lucide-react';
 import Link from 'next/link';
 
 function DashboardSkeleton() {
@@ -87,33 +87,58 @@ export default function DashboardPage() {
             </div>
         </header>
 
-        <Card className="bg-gradient-to-br from-primary/10 via-card to-card">
+        <Card className="bg-gradient-to-br from-primary/10 via-card to-card border-2 border-primary/20 shadow-lg">
             <CardHeader>
-                <CardTitle className="text-2xl">Your Primary Recommended Path</CardTitle>
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                        <Target className="h-8 w-8 text-primary" />
+                    </div>
+                    <div>
+                        <CardDescription>Your Primary Recommended Path</CardDescription>
+                        <CardTitle className="text-2xl">{primaryPath.path}</CardTitle>
+                    </div>
+                </div>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div>
-                    <h3 className="text-xl font-bold text-primary">{primaryPath.path}</h3>
-                    <p className="text-muted-foreground max-w-3xl mt-1">{primaryPath.reasoning}</p>
+                    <div className="flex items-start gap-3 rounded-lg bg-muted/50 p-4">
+                         <div className="text-primary pt-1"><BrainCircuit size={20} /></div>
+                        <div>
+                             <h4 className="font-semibold text-base">Why this path?</h4>
+                            <p className="text-muted-foreground mt-1">{primaryPath.reasoning}</p>
+                        </div>
+                    </div>
                 </div>
                 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <div className="space-y-4">
-                        <h4 className="font-semibold text-lg">Skill Gap Analysis</h4>
-                        <p className="text-muted-foreground">{primaryPath.skillGapAnalysis}</p>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div className="space-y-4 rounded-lg bg-muted/50 p-4">
+                        <div className="flex items-center gap-3">
+                            <BarChart size={20} className="text-primary"/>
+                            <h4 className="font-semibold text-base">Skill Gap Analysis</h4>
+                        </div>
+                        <p className="text-muted-foreground text-sm">{primaryPath.skillGapAnalysis}</p>
                     </div>
-                     <div className="space-y-4">
-                        <h4 className="font-semibold text-lg">Market Insights</h4>
-                        <p className="text-muted-foreground">{primaryPath.salaryDemandInsights}</p>
+                     <div className="space-y-4 rounded-lg bg-muted/50 p-4">
+                        <div className="flex items-center gap-3">
+                            <TrendingUp size={20} className="text-primary"/>
+                            <h4 className="font-semibold text-base">Market Insights</h4>
+                        </div>
+                        <p className="text-muted-foreground text-sm">{primaryPath.salaryDemandInsights}</p>
                     </div>
                 </div>
-                 <div className="space-y-4">
-                    <h4 className="font-semibold text-lg">Next Steps: Suggested Projects</h4>
-                    <p className="text-muted-foreground">{primaryPath.suggestedProjects}</p>
+                 <div className="space-y-4 rounded-lg bg-muted/50 p-4">
+                    <div className="flex items-center gap-3">
+                        <DraftingCompass size={20} className="text-primary"/>
+                        <h4 className="font-semibold text-base">Next Steps: Suggested Projects</h4>
+                    </div>
+                    <p className="text-muted-foreground text-sm">{primaryPath.suggestedProjects}</p>
                 </div>
-                 <div className="space-y-4">
-                    <h4 className="font-semibold text-lg">Learning Roadmap</h4>
-                    <p className="text-muted-foreground">{primaryPath.learningRoadmap}</p>
+                 <div className="space-y-4 rounded-lg bg-muted/50 p-4">
+                    <div className="flex items-center gap-3">
+                        <GraduationCap size={20} className="text-primary"/>
+                        <h4 className="font-semibold text-base">Learning Roadmap</h4>
+                    </div>
+                    <p className="text-muted-foreground text-sm">{primaryPath.learningRoadmap}</p>
                 </div>
 
             </CardContent>
@@ -122,40 +147,38 @@ export default function DashboardPage() {
         <div>
             <h2 className="text-2xl font-bold tracking-tight">Other Suggested Paths</h2>
             <p className="text-muted-foreground">Explore these alternative directions that also align with your profile.</p>
-            <Accordion type="single" collapsible className="w-full space-y-4 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                 {roadmap.careerPaths.slice(1).map((path, index) => (
-                    <AccordionItem value={`item-${index}`} key={index} className="rounded-lg border bg-card shadow-sm">
-                        <AccordionTrigger className="px-6 text-lg font-semibold hover:no-underline">
-                            {path.path}
-                        </AccordionTrigger>
-                        <AccordionContent className="px-6 pb-6">
-                            <div className="space-y-6">
-                                <div className="flex items-start gap-4 rounded-lg bg-muted/50 p-4">
-                                    <div className="text-primary pt-1"><BrainCircuit size={20} /></div>
-                                    <div>
-                                        <h4 className="font-semibold">Why this path?</h4>
-                                        <p className="text-muted-foreground text-sm">{path.reasoning}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-start gap-4 rounded-lg bg-muted/50 p-4">
-                                    <div className="text-primary pt-1"><BarChart size={20} /></div>
-                                    <div>
-                                        <h4 className="font-semibold">Skill Gap Analysis</h4>
-                                        <p className="text-muted-foreground text-sm">{path.skillGapAnalysis}</p>
-                                    </div>
-                                </div>
-                                 <div className="flex items-start gap-4 rounded-lg bg-muted/50 p-4">
-                                    <div className="text-primary pt-1"><FileText size={20} /></div>
-                                    <div>
-                                        <h4 className="font-semibold">Learning Roadmap</h4>
-                                        <p className="text-muted-foreground text-sm">{path.learningRoadmap}</p>
-                                    </div>
+                    <Card key={index} className="shadow-sm hover:shadow-md transition-shadow">
+                        <CardHeader>
+                            <CardTitle className="text-xl">{path.path}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                             <div className="flex items-start gap-3">
+                                <div className="text-primary pt-1 flex-shrink-0"><Lightbulb size={18} /></div>
+                                <div>
+                                    <h4 className="font-semibold">Reasoning</h4>
+                                    <p className="text-muted-foreground text-sm">{path.reasoning}</p>
                                 </div>
                             </div>
-                        </AccordionContent>
-                    </AccordionItem>
+                            <div className="flex items-start gap-3">
+                                <div className="text-primary pt-1 flex-shrink-0"><BarChart size={18} /></div>
+                                <div>
+                                    <h4 className="font-semibold">Skill Gap</h4>
+                                    <p className="text-muted-foreground text-sm">{path.skillGapAnalysis}</p>
+                                </div>
+                            </div>
+                             <div className="flex items-start gap-3">
+                                <div className="text-primary pt-1 flex-shrink-0"><FileText size={18} /></div>
+                                <div>
+                                    <h4 className="font-semibold">Learning Plan</h4>
+                                    <p className="text-muted-foreground text-sm">{path.learningRoadmap}</p>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
                 ))}
-            </Accordion>
+            </div>
         </div>
     </div>
   );
