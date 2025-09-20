@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot, Settings, LogOut, Sun, Moon, MessageSquare } from 'lucide-react';
+import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot, Settings, LogOut, Sun, Moon, MessageSquare, Users } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 import { cn } from '@/lib/utils';
@@ -28,6 +28,7 @@ const navItems = [
   { href: '/guidance', icon: Lightbulb, label: 'Personalized Guidance' },
   { href: '/simulator', icon: Bot, label: 'Career Simulator' },
   { href: '/chat', icon: MessageSquare, label: 'Career Chat' },
+  { href: '/parents', icon: Users, label: 'For Parents'},
   { href: '/jobs', icon: Briefcase, label: 'Job Market' },
   { href: '/resources', icon: Book, label: 'Resources' },
 ];

@@ -4,7 +4,8 @@ import { personalizedCareerRoadmap } from '@/ai/flows/personalized-career-roadma
 import { generateMistakeGuidance } from '@/ai/flows/mistake-aware-guidance';
 import { simulateCareerPath } from '@/ai/flows/ai-career-simulator';
 import { getCareerChatResponse as getCareerChatResponseFlow } from '@/ai/flows/career-chat';
-import type { OnboardingData, SimulationInput } from '@/lib/types';
+import { generateParentalGuide as generateParentalGuideFlow } from '@/ai/flows/parental-support-guide';
+import type { OnboardingData, SimulationInput, CareerPath } from '@/lib/types';
 import type { Message } from '@/app/(app)/chat/page';
 
 export async function getPersonalizedRecommendations(data: OnboardingData) {
@@ -88,4 +89,33 @@ export async function getCareerChatResponse(
       error: 'Failed to generate response. Please try again.',
     };
   }
+}
+
+export async function getParentalGuide(studentProfile: OnboardingData, primaryPath: CareerPath) {
+    try {
+        const studentProfileString = `
+          Academic Background: ${studentProfile.academicBackground}
+          Interests: ${studentProfile.interests}
+          Personality Traits: ${studentProfile.personalityTraits}
+          Mistakes: ${studentProfile.mistakes}
+          Current Skills: ${studentProfile.currentSkills}
+        `;
+
+        const result = await generateParentalGuideFlow({
+            studentProfile: studentProfileString,
+            primaryCareerPath: primaryPath,
+        });
+
+        return {
+            success: true,
+            data: result,
+        };
+
+    } catch (error) {
+        console.error('Error generating parental guide:', error);
+        return {
+            success: false,
+            error: 'Failed to generate the guide. Please try again.',
+        };
+    }
 }
