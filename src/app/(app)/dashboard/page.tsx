@@ -131,14 +131,22 @@ export default function DashboardPage() {
                         <DraftingCompass size={20} className="text-primary"/>
                         <h4 className="font-semibold text-base">Next Steps: Suggested Projects</h4>
                     </div>
-                    <p className="text-muted-foreground text-sm">{primaryPath.suggestedProjects}</p>
+                    <ul className="list-disc list-inside text-muted-foreground text-sm space-y-2">
+                        {primaryPath.suggestedProjects.split('\n').filter(p => p.trim().length > 0).map((project, i) => (
+                            <li key={i}>{project.replace(/^- /, '')}</li>
+                        ))}
+                    </ul>
                 </div>
                  <div className="space-y-4 rounded-lg bg-muted/50 p-4">
                     <div className="flex items-center gap-3">
                         <GraduationCap size={20} className="text-primary"/>
                         <h4 className="font-semibold text-base">Learning Roadmap</h4>
                     </div>
-                    <p className="text-muted-foreground text-sm">{primaryPath.learningRoadmap}</p>
+                    <ul className="list-disc list-inside text-muted-foreground text-sm space-y-2">
+                        {primaryPath.learningRoadmap.split('\n').filter(step => step.trim().length > 0).map((step, i) => (
+                            <li key={i}>{step.replace(/^- /, '')}</li>
+                        ))}
+                    </ul>
                 </div>
 
             </CardContent>
@@ -172,7 +180,11 @@ export default function DashboardPage() {
                                 <div className="text-primary pt-1 flex-shrink-0"><FileText size={18} /></div>
                                 <div>
                                     <h4 className="font-semibold">Learning Plan</h4>
-                                    <p className="text-muted-foreground text-sm">{path.learningRoadmap}</p>
+                                    <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
+                                        {path.learningRoadmap.split('\n').filter(p => p.trim().length > 0).map((p, i) => (
+                                            <li key={i}>{p.replace(/^- /, '')}</li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
                         </CardContent>

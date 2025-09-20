@@ -55,7 +55,7 @@ export default function GuidancePage() {
   return (
     <div className="animate-in fade-in-50">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Mistake-Aware Guidance</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Personalized Guidance</h1>
         <p className="text-muted-foreground">Here is personalized guidance to help you overcome your self-identified challenges.</p>
       </div>
 
@@ -68,9 +68,9 @@ export default function GuidancePage() {
             <CardContent>
                 <div className="prose prose-sm max-w-none text-card-foreground dark:prose-invert">
                     <p className="text-muted-foreground">Actionable Guidance:</p>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2 mt-2">
                         {item.actionableGuidance.split('\n').filter(g => g.trim().length > 0).map((g, i) => (
-                           <li key={i} className="flex items-start gap-2">
+                           <li key={i} className="flex items-start gap-3">
                                 <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-primary"/>
                                 <span>{g.replace(/^- /, '')}</span>
                             </li>
