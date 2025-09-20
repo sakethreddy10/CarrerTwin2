@@ -1,12 +1,8 @@
 'use client';
 
-import { useTheme } from 'next-themes';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 
 export default function SettingsPage() {
-  const { setTheme, theme } = useTheme();
 
   return (
     <div className="animate-in fade-in-50">
@@ -18,23 +14,13 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle>Appearance</CardTitle>
           <CardDescription>
-            Customize the look and feel of the application.
+            Theme controls are now available in the sidebar for easier access.
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="flex items-center justify-between space-x-2">
-                <Label htmlFor="dark-mode" className="flex flex-col space-y-1">
-                    <span>Dark Mode</span>
-                    <span className="font-normal leading-snug text-muted-foreground">
-                        Enable dark mode for a different visual experience.
-                    </span>
-                </Label>
-                <Switch
-                    id="dark-mode"
-                    checked={theme === 'dark'}
-                    onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
-                />
-            </div>
+            <p className="text-sm text-muted-foreground">
+                You can toggle between light and dark mode using the theme switcher in the bottom-left corner of the sidebar.
+            </p>
         </CardContent>
       </Card>
     </div>

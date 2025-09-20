@@ -37,10 +37,10 @@ const settingsNavItems = [
     { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
-function NavigationLoader() {
+function ContentLoader() {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
-      <Loader className="h-8 w-8" />
+    <div className="flex h-full w-full items-center justify-center">
+      <Loader className="h-8 w-8 text-primary" />
     </div>
   );
 }
@@ -48,6 +48,7 @@ function NavigationLoader() {
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
   const [isNavigating, setIsNavigating] = React.useState(false);
 
@@ -72,6 +73,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     if (pathname !== href) {
       setIsNavigating(true);
     }
+  };
+  
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
   };
 
   return (
@@ -100,6 +105,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarContent>
         <SidebarFooter className='flex-col items-start gap-2'>
            <SidebarMenu>
+             <SidebarMenuItem>
+                 <SidebarMenuButton
+                    variant='ghost'
+                    className="w-full justify-start"
+                    onClick={toggleTheme}
+                    tooltip="Toggle Theme"
+                 >
+                     {mounted && (theme === 'light' ? <Moon /> : <Sun />)}
+                     <span className="sr-only">Toggle Theme</span>
+                     <span>Toggle Theme</span>
+                </SidebarMenuButton>
+             </SidebarMenuItem>
              {settingsNavItems.map((item) => (
                 <SidebarMenuItem key={item.href} onClick={() => handleLinkClick(item.href)}>
                     <SidebarMenuButton
@@ -129,8 +146,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        {isNavigating && <NavigationLoader />}
-        <main className={cn("flex-1 p-4 sm:p-6", isNavigating ? 'opacity-50' : 'opacity-100 transition-opacity')}>{children}</main>
+        <main className="flex-1 p-4 sm:p-6">
+            {isNavigating ? <ContentLoader /> : children}
+        </main>
       </SidebarInset>
     </SidebarProvider>
   );
