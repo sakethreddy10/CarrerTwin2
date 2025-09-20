@@ -2,12 +2,10 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot, Settings, LogOut, Sun, Moon, MessageSquare, Users } from 'lucide-react';
-import { useTheme } from 'next-themes';
+import { usePathname, useRouter } from 'next/navigation';
+import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot, Settings, LogOut, MessageSquare, Users } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import {
   Sidebar,
   SidebarProvider,
@@ -17,7 +15,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarTrigger,
   SidebarInset,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
@@ -40,7 +37,6 @@ const settingsNavItems = [
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { setTheme, theme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -94,21 +90,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             ))}
-             <SidebarMenuItem>
-                 <SidebarMenuButton
-                    variant='ghost'
-                    className="w-full justify-start"
-                    onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-                    tooltip="Toggle Theme"
-                 >
-                    {mounted ? (
-                        theme === 'light' ? <Moon /> : <Sun />
-                    ) : (
-                        <Moon />
-                    )}
-                    <span>Toggle Theme</span>
-                 </SidebarMenuButton>
-            </SidebarMenuItem>
             <SidebarMenuItem>
                  <SidebarMenuButton
                     variant='ghost'

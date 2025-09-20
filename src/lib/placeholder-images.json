@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "hero-1",
-      "description": "Abstract image representing career paths and connections.",
-      "imageUrl": "https://picsum.photos/seed/careertwin-hero/1200/600",
-      "imageHint": "abstract network"
+      "id": "hero-journey",
+      "description": "An inspiring image of a person looking out at a path splitting into multiple directions, representing career choices.",
+      "imageUrl": "https://picsum.photos/seed/career-journey/1200/800",
+      "imageHint": "journey path choices"
     }
   ]
 }

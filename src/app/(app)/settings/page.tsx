@@ -1,7 +1,13 @@
+'use client';
+
+import { useTheme } from 'next-themes';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Settings } from 'lucide-react';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 export default function SettingsPage() {
+  const { setTheme, theme } = useTheme();
+
   return (
     <div className="animate-in fade-in-50">
       <div className="mb-8">
@@ -12,13 +18,22 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle>Appearance</CardTitle>
           <CardDescription>
-            Theme settings are now available in the sidebar. More settings coming soon!
+            Customize the look and feel of the application.
           </CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="flex items-center text-muted-foreground">
-                <Settings className="mr-2 h-4 w-4" />
-                <span>More customization options will be available here in the future.</span>
+            <div className="flex items-center justify-between space-x-2">
+                <Label htmlFor="dark-mode" className="flex flex-col space-y-1">
+                    <span>Dark Mode</span>
+                    <span className="font-normal leading-snug text-muted-foreground">
+                        Enable dark mode for a different visual experience.
+                    </span>
+                </Label>
+                <Switch
+                    id="dark-mode"
+                    checked={theme === 'dark'}
+                    onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+                />
             </div>
         </CardContent>
       </Card>

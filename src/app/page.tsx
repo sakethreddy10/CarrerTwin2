@@ -7,11 +7,15 @@ import { OnboardingForm } from '@/components/onboarding-form';
 import { Logo } from '@/components/logo';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import { Button } from '@/components/ui/button';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [showOnboarding, setShowOnboarding] = useState(false);
+  
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-journey') || PlaceHolderImages[0];
+
 
   useEffect(() => {
     const data = localStorage.getItem(LOCAL_STORAGE_KEYS.ONBOARDING_DATA);
@@ -57,19 +61,20 @@ export default function Home() {
           </div>
           <div className="relative h-64 w-full md:h-auto md:w-full md:aspect-video">
              <Image
-                src="https://picsum.photos/seed/careertwin-hero/1200/800"
-                alt="Abstract image representing career paths"
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
                 fill
                 className="rounded-xl object-cover"
-                data-ai-hint="abstract network"
+                data-ai-hint={heroImage.imageHint}
+                priority
               />
           </div>
         </section>
 
         {showOnboarding && (
-            <section id="onboarding" className="w-full bg-card/50 dark:bg-card animate-in fade-in-50 duration-500">
+            <section id="onboarding" className="w-full bg-muted/50 animate-in fade-in-50 duration-500">
               <div className="container mx-auto max-w-4xl px-4 py-24">
-                  <div className="p-6 md:p-8">
+                  <div className="p-6 md:p-8 bg-card rounded-lg shadow-sm border">
                     <h2 className="mb-6 text-center text-3xl font-bold">Create Your Career Twin</h2>
                     <OnboardingForm />
                   </div>
