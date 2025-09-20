@@ -37,6 +37,13 @@ function DashboardSkeleton() {
     );
 }
 
+const splitPoints = (text: string) => {
+    if (!text) return [];
+    // Split by newline and then by numbered list items
+    return text.split(/\n|\d+\.\s/).filter(p => p.trim().length > 0);
+};
+
+
 export default function DashboardPage() {
   const [roadmap, setRoadmap] = useState<RoadmapResult | null>(null);
   const [onboardingData, setOnboardingData] = useState<OnboardingData | null>(null);
@@ -132,7 +139,7 @@ export default function DashboardPage() {
                         <h4 className="font-semibold text-base">Next Steps: Suggested Projects</h4>
                     </div>
                     <ul className="list-disc list-inside text-muted-foreground text-sm space-y-2">
-                        {primaryPath.suggestedProjects.split('\n').filter(p => p.trim().length > 0).map((project, i) => (
+                        {splitPoints(primaryPath.suggestedProjects).map((project, i) => (
                             <li key={i}>{project.replace(/^- /, '')}</li>
                         ))}
                     </ul>
@@ -143,7 +150,7 @@ export default function DashboardPage() {
                         <h4 className="font-semibold text-base">Learning Roadmap</h4>
                     </div>
                     <ul className="list-disc list-inside text-muted-foreground text-sm space-y-2">
-                        {primaryPath.learningRoadmap.split('\n').filter(step => step.trim().length > 0).map((step, i) => (
+                        {splitPoints(primaryPath.learningRoadmap).map((step, i) => (
                             <li key={i}>{step.replace(/^- /, '')}</li>
                         ))}
                     </ul>
@@ -167,6 +174,7 @@ export default function DashboardPage() {
                                 <div>
                                     <h4 className="font-semibold">Reasoning</h4>
                                     <p className="text-muted-foreground text-sm">{path.reasoning}</p>
+
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
@@ -181,7 +189,7 @@ export default function DashboardPage() {
                                 <div>
                                     <h4 className="font-semibold">Learning Plan</h4>
                                     <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1">
-                                        {path.learningRoadmap.split('\n').filter(p => p.trim().length > 0).map((p, i) => (
+                                        {splitPoints(path.learningRoadmap).map((p, i) => (
                                             <li key={i}>{p.replace(/^- /, '')}</li>
                                         ))}
                                     </ul>

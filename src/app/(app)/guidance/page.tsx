@@ -29,6 +29,12 @@ function GuidanceSkeleton() {
     );
 }
 
+const splitPoints = (text: string) => {
+    if (!text) return [];
+    // Split by newline and then by numbered list items or hyphens
+    return text.split(/\n|\d+\.\s|\-\s/).filter(p => p.trim().length > 0);
+};
+
 export default function GuidancePage() {
   const [guidance, setGuidance] = useState<GuidanceResult | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -69,7 +75,7 @@ export default function GuidancePage() {
                 <div className="prose prose-sm max-w-none text-card-foreground dark:prose-invert">
                     <p className="text-muted-foreground">Actionable Guidance:</p>
                     <ul className="space-y-2 mt-2">
-                        {item.actionableGuidance.split('\n').filter(g => g.trim().length > 0).map((g, i) => (
+                        {splitPoints(item.actionableGuidance).map((g, i) => (
                            <li key={i} className="flex items-start gap-3">
                                 <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-primary"/>
                                 <span>{g.replace(/^- /, '')}</span>
