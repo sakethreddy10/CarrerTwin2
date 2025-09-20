@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LOCAL_STORAGE_KEYS } from '@/lib/constants';
 import type { OnboardingData, RoadmapResult } from '@/lib/types';
-import { DollarSign, BarChart, FileText, Briefcase, BrainCircuit, Target, CheckCircle, TrendingUp, Info, Lightbulb, GraduationCap, DraftingCompass } from 'lucide-react';
+import { DollarSign, BarChart, FileText, Briefcase, BrainCircuit, Target, CheckCircle, TrendingUp, Info, Lightbulb, GraduationCap, DraftingCompass, Edit } from 'lucide-react';
 import Link from 'next/link';
 
 function DashboardSkeleton() {
@@ -26,6 +26,7 @@ function DashboardSkeleton() {
                     <Skeleton className="h-4 w-64 mt-2" />
                 </div>
                 <div className="flex items-center gap-4">
+                    <Skeleton className="h-10 w-28" />
                     <Skeleton className="h-10 w-28" />
                     <Skeleton className="h-6 w-16" />
                 </div>
@@ -63,7 +64,7 @@ export default function DashboardPage() {
     }
   }, [router]);
 
-  const handleLogout = () => {
+  const handleStartOver = () => {
     Object.values(LOCAL_STORAGE_KEYS).forEach(key => {
         localStorage.removeItem(key);
     });
@@ -79,17 +80,23 @@ export default function DashboardPage() {
 
   return (
     <div className="animate-in fade-in-50 space-y-8">
-        <header className="flex justify-between items-center">
+        <header className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
             <div>
                 <h1 className="text-3xl font-bold tracking-tight">Your Career Dashboard</h1>
                 <p className="text-muted-foreground">Welcome back, {userName}. Here's your personalized roadmap.</p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
+                <Button asChild variant="outline">
+                    <Link href="/?edit=true">
+                        <Edit className="mr-2 h-4 w-4"/>
+                        Edit Profile
+                    </Link>
+                </Button>
                 <Button asChild>
                     <Link href="/chat">Career Chat</Link>
                 </Button>
-                <button onClick={handleLogout} className="text-sm font-medium text-muted-foreground hover:text-foreground">
-                    Logout
+                <button onClick={handleStartOver} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+                    Start Over
                 </button>
             </div>
         </header>

@@ -30,9 +30,9 @@ const formSchema = z.object({
   academicBackground: z.string().min(10, 'Please provide more details about your academic background.'),
   interests: z.string().min(10, 'Please tell us more about your interests.'),
   personalityTraits: z.string().min(10, 'Describe your personality traits in a bit more detail.'),
+  currentSkills: z.string().min(3, 'Please list at least one skill, separated by commas.'),
   mistakes: z.string().min(10, 'Sharing your common mistakes helps us personalize your plan.'),
-  targetedJobRoles: z.string().min(3, 'Please enter at least one target job role.'),
-  currentSkills: z.string().min(3, 'Please list at least one skill.'),
+  targetedJobRoles: z.string().min(3, 'Please enter at least one target job role, separated by commas.'),
 });
 
 const formSteps = [
@@ -75,7 +75,7 @@ const formSteps = [
     name: 'targetedJobRoles' as const,
     label: 'Targeted Job Roles',
     placeholder: 'e.g., Software Engineer, Product Manager, Data Analyst...',
-    description: 'What job roles are you currently considering?',
+    description: 'List any job roles you are considering, separated by commas.',
     isTextarea: false,
   },
 ];

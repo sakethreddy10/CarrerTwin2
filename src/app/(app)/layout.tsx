@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Book, Briefcase, LayoutDashboard, Lightbulb, Bot, Settings, LogOut, Sun, Moon, MessageSquare, Users } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -47,7 +47,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     setMounted(true);
   }, []);
 
-  const handleLogout = () => {
+  const handleStartOver = () => {
     Object.values(LOCAL_STORAGE_KEYS).forEach(key => {
         localStorage.removeItem(key);
     });
@@ -106,7 +106,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     ) : (
                         <Moon />
                     )}
-                    <span className="sr-only">Toggle Theme</span>
                     <span>Toggle Theme</span>
                  </SidebarMenuButton>
             </SidebarMenuItem>
@@ -114,11 +113,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                  <SidebarMenuButton
                     variant='ghost'
                     className="w-full justify-start"
-                    onClick={handleLogout}
-                    tooltip="Logout"
+                    onClick={handleStartOver}
+                    tooltip="Start Over"
                  >
                     <LogOut />
-                    <span>Logout</span>
+                    <span>Start Over</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
            </SidebarMenu>

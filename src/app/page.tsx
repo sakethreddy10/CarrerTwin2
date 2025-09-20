@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { OnboardingForm } from '@/components/onboarding-form';
 import { Logo } from '@/components/logo';
@@ -10,14 +10,25 @@ import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     const data = localStorage.getItem(LOCAL_STORAGE_KEYS.ONBOARDING_DATA);
-    if (data) {
+    const isEditing = searchParams.get('edit') === 'true';
+
+    if (isEditing) {
+        setShowOnboarding(true);
+        setTimeout(() => {
+            document.getElementById('onboarding')?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+        return;
+    }
+
+    if (data && !isEditing) {
       router.replace('/dashboard');
     }
-  }, [router]);
+  }, [router, searchParams]);
   
   const handleGetStarted = () => {
     setShowOnboarding(true);
