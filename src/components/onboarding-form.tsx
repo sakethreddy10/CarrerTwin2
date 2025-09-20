@@ -198,7 +198,7 @@ export function OnboardingForm() {
             </motion.div>
         </AnimatePresence>
 
-        <div className="flex justify-between items-center pt-4">
+        <div className="flex justify-between items-center pt-4 flex-wrap gap-4">
             <Button type="button" variant="ghost" onClick={handlePrev} disabled={currentStep === 0 || isLoading}>
                 <ArrowLeft className="mr-2 h-4 w-4"/>
                 Back
@@ -210,7 +210,7 @@ export function OnboardingForm() {
                     <ArrowRight className="ml-2 h-4 w-4"/>
                 </Button>
             ) : (
-                <Button type="submit" size="lg" disabled={isLoading}>
+                <Button type="submit" size="lg" disabled={isLoading} className="w-full sm:w-auto">
                 {isLoading && <Loader className="mr-2" />}
                 {isLoading ? 'Generating Your Future...' : 'Build My Roadmap'}
                 </Button>
