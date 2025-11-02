@@ -1,5 +1,5 @@
 import { config } from 'dotenv';
-config();
+config({ path: '.env.local' });
 
 import '@/ai/flows/personalized-career-roadmap.ts';
 import '@/ai/flows/ai-career-simulator.ts';

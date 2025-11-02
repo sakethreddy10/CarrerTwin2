@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {chatCompletion} from '@/ai/openrouter';
 
 const MistakeAwareGuidanceInputSchema = z.object({
   mistakes: z
@@ -55,34 +56,15 @@ export async function generateMistakeGuidance(
   return mistakeAwareGuidanceFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'mistakeAwareGuidancePrompt',
-  input: {schema: MistakeAwareGuidanceInputSchema},
-  output: {schema: MistakeAwareGuidanceOutputSchema},
-  prompt: `You are a career counselor who provides personalized and actionable guidance to students based on their self-identified mistakes and weaknesses.
-
-  Consider the student's background, interests, and personality when generating the guidance.
-
-  Generate specific and actionable steps the student can take to overcome their weaknesses.
-
-  Student Background: {{{academicBackground}}}
-  Student Interests: {{{interests}}}
-  Student Personality: {{{personalityTraits}}}
-  Current Skills: {{{currentSkills}}}
-
-  Student Mistakes: {{{mistakes}}}
-
-  Provide guidance in the following JSON format:
-  {
-    "guidance": [
-      {
-        "mistake": "The specific mistake being addressed",
-        "actionableGuidance": "Specific and actionable guidance to address the identified mistake."
-      }
-    ]
-  }
-  `,
-});
+const buildMessages = (input: MistakeAwareGuidanceInput) => {
+  const system =
+    'You are a career counselor. Respond with ONLY raw JSON matching this shape: {"guidance":[{"mistake":"string","actionableGuidance":"string"}]}';
+  const user = `Provide personalized actionable guidance based on the student's weaknesses and profile.\n\nStudent Background: ${input.academicBackground}\nStudent Interests: ${input.interests}\nStudent Personality: ${input.personalityTraits}\nCurrent Skills: ${input.currentSkills}\nStudent Mistakes: ${input.mistakes}`;
+  return [
+    {role: 'system' as const, content: system},
+    {role: 'user' as const, content: user},
+  ];
+};
 
 const mistakeAwareGuidanceFlow = ai.defineFlow(
   {
@@ -90,8 +72,19 @@ const mistakeAwareGuidanceFlow = ai.defineFlow(
     inputSchema: MistakeAwareGuidanceInputSchema,
     outputSchema: MistakeAwareGuidanceOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input: MistakeAwareGuidanceInput) => {
+    const messages = buildMessages(input);
+    const text = await chatCompletion(messages);
+    try {
+      const parsed = JSON.parse(text) as MistakeAwareGuidanceOutput;
+      return parsed;
+    } catch {
+      const match = text.match(/\{[\s\S]*\}/);
+      if (match) {
+        const parsed = JSON.parse(match[0]) as MistakeAwareGuidanceOutput;
+        return parsed;
+      }
+      throw new Error('Failed to parse JSON from OpenRouter response');
+    }
   }
 );

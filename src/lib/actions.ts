@@ -7,11 +7,23 @@ import { getCareerChatResponse as getCareerChatResponseFlow } from '@/ai/flows/c
 import { generateParentalGuide as generateParentalGuideFlow } from '@/ai/flows/parental-support-guide';
 import type { OnboardingData, SimulationInput, CareerPath } from '@/lib/types';
 import type { Message } from '@/app/(app)/chat/page';
+import { openrouterModel } from '@/ai/openrouter';
 
 export async function getPersonalizedRecommendations(data: OnboardingData) {
   try {
+    const t0 = Date.now();
+    // eslint-disable-next-line no-console
+    console.log('[Recommendations] start', {
+      model: process.env.OPENROUTER_MODEL || openrouterModel,
+      hasKey: Boolean(process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_KEY),
+    });
+
     const roadmapResult = await personalizedCareerRoadmap(data);
+    // eslint-disable-next-line no-console
+    console.log('[Recommendations] roadmap ok in ms', Date.now() - t0);
     const guidanceResult = await generateMistakeGuidance(data);
+    // eslint-disable-next-line no-console
+    console.log('[Recommendations] guidance ok in ms', Date.now() - t0);
 
     return {
       success: true,
@@ -21,7 +33,11 @@ export async function getPersonalizedRecommendations(data: OnboardingData) {
       },
     };
   } catch (error) {
-    console.error('Error getting personalized recommendations:', error);
+    // eslint-disable-next-line no-console
+    console.error('Error getting personalized recommendations:', error, {
+      model: process.env.OPENROUTER_MODEL || openrouterModel,
+      hasKey: Boolean(process.env.OPENROUTER_API_KEY || process.env.OPENROUTER_KEY),
+    });
     return {
       success: false,
       error: 'Failed to generate recommendations. Please try again.',

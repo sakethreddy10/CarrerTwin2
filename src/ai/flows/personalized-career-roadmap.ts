@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {chatCompletion} from '@/ai/openrouter';
 
 const PersonalizedCareerRoadmapInputSchema = z.object({
   academicBackground: z
@@ -50,20 +51,15 @@ export async function personalizedCareerRoadmap(
   return personalizedCareerRoadmapFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'personalizedCareerRoadmapPrompt',
-  input: {schema: PersonalizedCareerRoadmapInputSchema},
-  output: {schema: PersonalizedCareerRoadmapOutputSchema},
-  prompt: `You are an AI career advisor. Generate 3-5 personalized career paths based on the student’s profile, including reasoning, skill gap analysis, learning roadmap, suggested projects, and salary/demand insights.
-
-Student Profile:
-Academic Background: {{{academicBackground}}}
-Interests: {{{interests}}}
-Personality Traits: {{{personalityTraits}}}
-Current Skills: {{{currentSkills}}}
-Mistakes: {{{mistakes}}}
-Targeted Job Roles: {{{targetedJobRoles}}}`,
-});
+const buildMessages = (input: PersonalizedCareerRoadmapInput) => {
+  const system =
+    'You are an AI career advisor. Respond with ONLY raw JSON matching this shape: {"careerPaths":[{"path":"string","reasoning":"string","skillGapAnalysis":"string","learningRoadmap":"string","suggestedProjects":"string","salaryDemandInsights":"string"}]}';
+  const user = `Generate 3-5 personalized career paths based on this student profile, including reasoning, skill gap analysis, learning roadmap, suggested projects, and salary/demand insights.\n\nAcademic Background: ${input.academicBackground}\nInterests: ${input.interests}\nPersonality Traits: ${input.personalityTraits}\nCurrent Skills: ${input.currentSkills}\nMistakes: ${input.mistakes}\nTargeted Job Roles: ${input.targetedJobRoles}`;
+  return [
+    {role: 'system' as const, content: system},
+    {role: 'user' as const, content: user},
+  ];
+};
 
 const personalizedCareerRoadmapFlow = ai.defineFlow(
   {
@@ -72,7 +68,18 @@ const personalizedCareerRoadmapFlow = ai.defineFlow(
     outputSchema: PersonalizedCareerRoadmapOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const messages = buildMessages(input);
+    const text = await chatCompletion(messages);
+    try {
+      const parsed = JSON.parse(text) as PersonalizedCareerRoadmapOutput;
+      return parsed;
+    } catch {
+      const match = text.match(/\{[\s\S]*\}/);
+      if (match) {
+        const parsed = JSON.parse(match[0]) as PersonalizedCareerRoadmapOutput;
+        return parsed;
+      }
+      throw new Error('Failed to parse JSON from OpenRouter response');
+    }
   }
 );
