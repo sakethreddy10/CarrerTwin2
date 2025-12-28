@@ -71,3 +71,164 @@ To get this project up and running on your local machine, follow these simple st
       This starts the Genkit server that the Next.js app communicates with for all AI functionalities.
 
 You are now all set to explore CareerCompass on your local machine!
+
+```python
+import numpy as np
+import math
+from data_loader import read_data
+
+
+class Node:
+    def __init__(self, attribute):
+        self.attribute = attribute
+        self.children = []
+        self.answer = ""
+
+
+    def __str__(self):
+        return self.attribute
+
+
+def subtables(data, col, delete):
+    dict = {}
+    items = np.unique(data[:, col])
+    count = np.zeros((items.shape[0], 1), dtype=np.int32)
+
+
+    for x in range(items.shape[0]):
+        for y in range(data.shape[0]):
+            if data[y, col] == items[x]:
+                count[x] += 1
+
+
+    for x in range(items.shape[0]):
+        dict[items[x]] = np.empty((int(count[x]), data.shape[1]), dtype="|S32")
+
+
+    count = np.zeros((items.shape[0], 1), dtype=np.int32)
+
+
+    for y in range(data.shape[0]):
+        for x in range(items.shape[0]):
+            if data[y, col] == items[x]:
+                dict[items[x]][count[x][0]] = data[y]
+                count[x][0] += 1
+
+
+    if delete:
+        for x in items:
+            dict[x] = np.delete(dict[x], col, 1)
+
+
+    return items, dict
+
+
+def entropy(S):
+    items = np.unique(S)
+    if items.size == 1:
+        return 0
+    counts = np.zeros((items.shape[0], 1))
+
+
+    for x in range(items.shape[0]):
+        counts[x] = sum(S == items[x]) / (S.size * 1.0)
+
+
+    sums = 0
+    for count in counts:
+        if count > 0:
+            sums += -1 * count * math.log2(count)
+
+
+    return sums
+
+
+def information_gain(data, col):
+    total_entropy = entropy(data[:, -1])
+    items, dict = subtables(data, col, delete=False)
+    weighted_entropy = 0
+    total_size = data.shape[0]
+
+
+    for x in items:
+        subset = dict[x]
+        weighted_entropy += (subset.shape[0] / total_size) * entropy(subset[:, -1])
+
+
+    return total_entropy - weighted_entropy
+
+
+def create_node(data, metadata):
+    if (np.unique(data[:, -1])).shape[0] == 1:
+        node = Node("")
+        node.answer = np.unique(data[:, -1])[0].decode()
+        return node
+
+
+    gains = np.zeros((data.shape[1] - 1, 1))
+
+
+    for col in range(data.shape[1] - 1):
+        gains[col] = information_gain(data, col)
+
+
+    split = np.argmax(gains)
+    node = Node(metadata[split])
+    metadata_new = metadata[:split] + metadata[split + 1:]
+    items, dict = subtables(data, split, delete=True)
+
+
+    for x in items:
+        child = create_node(dict[x], metadata_new)
+        node.children.append((x.decode(), child))
+
+
+    return node
+
+
+def print_tree(node, level):
+    indent = " " * level
+    if node.answer != "":
+        print(indent + "-> " + node.answer)
+        return
+    print(indent + node.attribute)
+    for value, child in node.children:
+        print(indent + f"[{value}]")
+        print_tree(child, level + 1)
+
+
+def classify(sample, tree, metadata):
+    while tree.answer == "":
+        attr_index = metadata.index(tree.attribute)
+        value = sample[attr_index]
+        found = False
+
+
+        for val, child in tree.children:
+            if val == value:
+                tree = child
+                found = True
+                break
+
+
+        if not found:
+            return "Unknown"
+
+
+    return tree.answer
+
+
+# --- Main Execution ---
+metadata, traindata = read_data("tennis.csv")
+data = np.array(traindata, dtype="|S32")
+tree = create_node(data, metadata)
+print("Decision Tree:")
+print_tree(tree, 0)
+
+
+# Classify a new sample
+new_sample = ["sunny", "cool", "normal", "strong"]
+result = classify(new_sample, tree, metadata)
+print("\nNew Sample:", new_sample)
+print("Predicted Class:", result)
+```
